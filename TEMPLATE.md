@@ -6,13 +6,13 @@
 > このファイルと `new-app.ps1` は、新しいプロジェクトにはコピーされない。
 
 ## 作り方
-PowerShell で次を実行する ( 例：`MyApp` を `com.example.myapp` で作る )。
+PowerShell で、テンプレートのフォルダに移って次を実行する ( 例：`MyApp` を `com.example.myapp` で作る )。
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File D:\10_Projects\40_Android-Kotlin\_template\new-app.ps1 -AppName MyApp -PackageName com.example.myapp
+powershell -ExecutionPolicy Bypass -File .\new-app.ps1 -AppName MyApp -PackageName com.example.myapp
 ```
 
-- テンプレートと同じ階層 ( `D:\10_Projects\40_Android-Kotlin\MyApp` ) にできる。別の場所に作るときは `-Destination <パス>` を付ける
+- テンプレートのフォルダと同じ階層に `MyApp` のフォルダができる。別の場所に作るときは `-Destination <パス>` を付ける
 - 作る場所がすでにあるときは、何もせずに止まる
 
 ## 置き換える目印
