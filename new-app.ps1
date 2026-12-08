@@ -1,10 +1,10 @@
-﻿# テンプレートから新しいアプリのプロジェクトを作る ( 使い方は TEMPLATE.md )
+﻿# テンプレートから新しいアプリのプロジェクトを作る ( 使い方は README.md )
 # 使い方: powershell -ExecutionPolicy Bypass -File new-app.ps1 -AppName MyApp -PackageName com.example.myapp [-Destination <作る場所>]
 #
 # - AppName：英字で始まる英数字 ( 例：MemoApp )。プロジェクト名・テーマ名・アプリ名の仮の値になる
 # - PackageName：英小文字のパッケージ名 ( 例：com.example.memoapp )
 # - Destination：省略すると、このテンプレートと同じ階層に AppName のフォルダーを作る
-# - new-app.ps1 と TEMPLATE.md と .git ( テンプレート自身の履歴 ) はコピーしない
+# - new-app.ps1 と README.md と .git ( テンプレート自身の履歴 ) はコピーしない
 param(
     [Parameter(Mandatory = $true)][string]$AppName,
     [Parameter(Mandatory = $true)][string]$PackageName,
@@ -19,7 +19,7 @@ $template = $PSScriptRoot
 if (-not $Destination) { $Destination = Join-Path (Split-Path $template -Parent) $AppName }
 if (Test-Path $Destination) { throw "作る場所がすでにあります。別の場所を指定してください：$Destination" }
 
-$excluded = @("new-app.ps1", "TEMPLATE.md", ".git")
+$excluded = @("new-app.ps1", "README.md", ".git")
 $binaryExt = @(".jar", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)
@@ -62,4 +62,4 @@ if ($left) {
 }
 
 Write-Host "作りました：$Destination"
-Write-Host "次は TEMPLATE.md の「作った後にすること」を行ってください"
+Write-Host "次はテンプレートの README.md の「作った後にすること」を行ってください"

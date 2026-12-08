@@ -1,16 +1,35 @@
 # Android アプリのテンプレート
 
-新しい Android アプリを、AI と一緒に作り始めるための土台。
+新しい Android アプリを、AI ( Claude Code ) と一緒に作り始めるための土台。
 最小の動くアプリ ( Compose の画面1つとテスト1つ )・確認のスクリプト・AI 向けの指示書・書類の枠がそろっている。
 
 > このファイルと `new-app.ps1` は、新しいプロジェクトにはコピーされない。
 
-## 作り方
-PowerShell で、テンプレートのフォルダに移って次を実行する ( 例：`MyApp` を `com.example.myapp` で作る )。
+## 特徴
+- Kotlin・Jetpack Compose + Material3 の最小のアプリが、そのままビルドとテストを通る
+- `scripts\check.ps1` 1つで Android lint・ktlint・単体テスト ( Robolectric ) をまとめて流せる。Java 21 と Android SDK の場所は自動で探す
+- `AGENTS.md`・`CLAUDE.md`・`.claude/agents/` に、AI の作業の進め方と4つの担当 ( 計画・レビュー・テスト・実装 ) を書いてある
+- `docs/` に、要件定義から機能実装までの書類の枠と、書類ごとの記載ルール・ひな形がある
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\new-app.ps1 -AppName MyApp -PackageName com.example.myapp
-```
+## 必要なもの
+- Windows と PowerShell ( `new-app.ps1`・`scripts\check.ps1` を使う )
+- Android Studio ( 付属の Java 21 と Android SDK を使う )。別の Java 21 を使うときは `JAVA_HOME` を設定する
+- git
+
+Linux・クラウドでは `bash scripts/check.sh` で確認できる ( `docs/guide/cloud-setup.md` )。新しいアプリを作る `new-app.ps1` は Windows で使う。
+
+## 作り方
+1. このリポジトリを clone する
+
+   ```powershell
+   git clone https://github.com/KoyaTofu/android-app-template.git
+   ```
+
+2. PowerShell で、テンプレートのフォルダに移って次を実行する ( 例：`MyApp` を `com.example.myapp` で作る )
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File .\new-app.ps1 -AppName MyApp -PackageName com.example.myapp
+   ```
 
 - テンプレートのフォルダと同じ階層に `MyApp` のフォルダができる。別の場所に作るときは `-Destination <パス>` を付ける
 - 作る場所がすでにあるときは、何もせずに止まる
@@ -69,13 +88,13 @@ powershell -ExecutionPolicy Bypass -File .\new-app.ps1 -AppName MyApp -PackageNa
 | `AGENTS.md`・`CLAUDE.md`・`.claude/agents/` | AI 向けの指示書と、4つの担当 ( 計画・レビュー・テスト・実装 ) |
 | `docs/` | 書類の枠と、書類ごとの記載ルール ( `docs/guide/write-rules/` )・ひな形 ( `docs/guide/templates/` )。構成は `docs/README.md` |
 
-- 入れていないもの：`local.properties` ( Android Studio が作る )・`.idea/`・`.gradle/`・`build/`・`.kotlin/`・`.git/` ( どれも PC ごとに作られる )
+- 入れていないもの：`local.properties` ( Android Studio が作る )・`.idea/`・`.gradle/`・`build/`・`.kotlin/` ( どれも PC ごとに作られる )
 - `gradle/gradle-daemon-jvm.properties` も入れていない ( Android Studio の同期で作られることがある )
 
 ## テンプレートを直すとき
 - テンプレートの `scripts\check.ps1` は、目印のままではビルドできない。`new-app.ps1` で一時的な場所に作ってから確かめる
 - `*.ps1` は UTF-8 の BOM 付き・CRLF にする ( Windows PowerShell 5.1 が日本語を読むため )
+- テンプレート自身も git で管理している。直す前の状態はコミットに残るので、控えのフォルダーは作らない
 - 書類の仕組み ( 記載ルール・ひな形・`AGENTS.md` の作業の進め方など ) を直すときは、次のとおりにする
-  - テンプレートは git のリポジトリではないので、直す前に `_template` の外に控え ( フォルダーのコピー ) を取る
   - 仮の番号 T000 で、計画 ( `docs/work/plans/T000_<名前>.md` ) と報告 ( `docs/work/reports/T000_<名前>.md` ) を書く。`docs/work/tasks.md`・`progress.md` には足さない
   - 終わったら、開発者の承認を得て T000 の計画と報告を消してから `new-app.ps1` を使う ( `new-app.ps1` は `docs/` をそのまま新しいアプリにコピーするため )
