@@ -4,7 +4,7 @@
 # - AppName：英字で始まる英数字 ( 例：MemoApp )。プロジェクト名・テーマ名・アプリ名の仮の値になる
 # - PackageName：英小文字のパッケージ名 ( 例：com.example.memoapp )
 # - Destination：省略すると、このテンプレートと同じ階層に AppName のフォルダーを作る
-# - new-app.ps1 と TEMPLATE.md はコピーしない
+# - new-app.ps1 と TEMPLATE.md と .git ( テンプレート自身の履歴 ) はコピーしない
 param(
     [Parameter(Mandatory = $true)][string]$AppName,
     [Parameter(Mandatory = $true)][string]$PackageName,
@@ -19,7 +19,7 @@ $template = $PSScriptRoot
 if (-not $Destination) { $Destination = Join-Path (Split-Path $template -Parent) $AppName }
 if (Test-Path $Destination) { throw "作る場所がすでにあります。別の場所を指定してください：$Destination" }
 
-$excluded = @("new-app.ps1", "TEMPLATE.md")
+$excluded = @("new-app.ps1", "TEMPLATE.md", ".git")
 $binaryExt = @(".jar", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico")
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 $utf8Bom = New-Object System.Text.UTF8Encoding($true)
